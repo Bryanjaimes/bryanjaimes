@@ -12,15 +12,15 @@ const config: Config = {
         background: "var(--background)",
         foreground: "var(--foreground)",
         glass: {
-          DEFAULT: "rgba(255, 255, 255, 0.05)",
-          light: "rgba(255, 255, 255, 0.1)",
-          border: "rgba(255, 255, 255, 0.1)",
+          DEFAULT: "rgba(15, 23, 42, 0.7)",
+          light: "rgba(15, 23, 42, 0.9)",
+          border: "rgba(148, 163, 184, 0.18)",
         },
         accent: {
-          blue: "#3b82f6",
-          cyan: "#06b6d4",
-          green: "#10b981",
-          purple: "#8b5cf6",
+          blue: "#2563eb",
+          cyan: "#0891b2",
+          green: "#059669",
+          purple: "#7c3aed",
         },
       },
       fontFamily: {
