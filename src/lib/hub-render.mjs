@@ -19,10 +19,6 @@ function art(type, large = false) {
   return `<div class="project-art art-${e(type)}${large ? ' art-large' : ''}" aria-hidden="true"><span class="art-cross cross-a">+</span><span class="art-cross cross-b">+</span><svg viewBox="0 0 366 244">${body}</svg><span class="art-caption">${({deploy:'MODEL → INFRASTRUCTURE',property:'INTENT → INTERFACE',permit:'LANGUAGE → STRUCTURE',vision:'PIXELS → PATTERNS',signal:'CLAIMS → CONTEXT',assistant:'IDEAS → INTERACTION',archive:'LEARN → BUILD → REPEAT'})[type]}</span></div>`;
 }
 
-function spaceScene() {
-  return `<div class="space-scene" aria-hidden="true"><div class="space-nebula"></div><div class="space-stars"></div><div class="space-planet"></div><div class="space-orbit"></div></div>`;
-}
-
 export function header() {
   return `<a class="hub-skip" href="#main-content">Skip to content</a>
   <header class="hub-header">
@@ -53,10 +49,10 @@ function card(project, index) {
 export function homeHtml() {
   const categories = ['Selected', 'All projects', 'AI & ML', 'Platforms', 'Vibe lab', 'Archive'];
   const count = category => projects.filter(p => category === 'All projects' || (category === 'Selected' ? p.category !== 'Archive' : p.category === category)).length;
-  return `<div class="hub">${spaceScene()}${header()}<main id="main-content">
+  return `<div class="hub">${header()}<main id="main-content">
     <section class="hub-container hero-section" aria-labelledby="intro-title">
-      <div class="hero-copy"><div class="eyebrow"><span class="status-dot"></span> SOFTWARE ENGINEER & BUILDER</div><h1 id="intro-title" class="hero-mission">Use accelerated computing to <span>solve hard problems, save lives, and build cool stuff,</span> for everyone, everywhere.</h1><p class="hero-description">Software. AI. Experiments.</p><div class="hero-actions"><a class="hub-button button-primary" href="#projects">Explore projects ${arrow}</a><a class="hub-button button-secondary" href="${profile.github}">${github} GitHub ${external}</a></div></div>
-      <div class="hero-stage"><div class="orbital-ring ring-one" aria-hidden="true"></div><div class="orbital-ring ring-two" aria-hidden="true"></div><a class="hero-feature" href="/projects/opendeploy"><div class="feature-top"><span><span class="status-dot"></span> FEATURED PROJECT</span>${external}</div>${art('deploy', true)}<div class="feature-bottom"><div><h2>OpenDeploy</h2><p>Multi-cloud ML deployment.</p></div><span class="feature-arrow">${arrow}</span></div></a><a class="orbit-chip" href="/?category=Vibe%20lab#projects" data-category-link="Vibe lab"><span class="chip-spark" aria-hidden="true">✧</span> Vibe lab <span>${count('Vibe lab')} experiments</span>${external}</a></div>
+      <div class="hero-copy"><h1 id="intro-title" class="hero-mission">Use accelerated computing to <span>solve hard problems, save lives, and build cool stuff,</span> for everyone, everywhere.</h1><div class="hero-actions"><a class="hub-button button-primary" href="#projects">Explore projects ${arrow}</a><a class="hub-button button-secondary" href="${profile.github}">${github} GitHub ${external}</a></div></div>
+      <figure class="hero-earthrise"><img src="https://svs.gsfc.nasa.gov/vis/a000000/a004100/a004129/photo_color1_2814.jpg" width="1920" height="1080" alt="Earth rising above the Moon’s horizon, photographed from Apollo 8"><figcaption><a href="https://svs.gsfc.nasa.gov/4593/">Earthrise · Apollo 8 / NASA</a></figcaption></figure>
     </section>
     <section id="projects" class="hub-container projects-section" aria-labelledby="projects-title">
       <div class="section-heading"><h2 id="projects-title">Projects<span class="heading-count">${projects.length}</span></h2><a class="text-link" href="${profile.github}">All repositories ${external}</a></div>
@@ -76,7 +72,7 @@ export function homeHtml() {
 
 export function projectHtml(project) {
   const related = projects.filter(p => p.slug !== project.slug && p.category !== 'Archive').slice(0, 3);
-  return `<div class="hub">${spaceScene()}${header()}<main id="main-content" class="project-detail hub-container">
+  return `<div class="hub">${header()}<main id="main-content" class="project-detail hub-container">
     <a class="back-link text-link" href="/#projects">← Projects</a>
     <div class="detail-heading"><div><div class="eyebrow">${e(project.category)} / ${e(project.kind)}</div><h1>${e(project.title)}</h1><p>${e(project.description)}</p></div><div class="detail-actions">${project.demo ? `<a class="hub-button button-primary" href="${e(project.demo)}">Open demo ${external}</a>` : ''}${project.source ? `<a class="hub-button button-secondary" href="${e(project.source)}">${github} Source ${external}</a>` : `<a class="hub-button button-secondary" href="mailto:${profile.email}?subject=${encodeURIComponent(project.title)}">Ask about this project ${external}</a>`}</div></div>
     <div class="detail-art">${art(project.visual, true)}<div class="detail-caption">${e(project.tags.join(' / '))}</div></div>
