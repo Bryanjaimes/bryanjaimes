@@ -1,4 +1,4 @@
-import { projects, career, profile } from './portfolio.mjs';
+import { projects, career, profile, news } from './portfolio.mjs';
 
 export const escapeHtml = (value) => String(value).replace(/[&<>"']/g, character => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[character]);
 const e = escapeHtml;
@@ -24,11 +24,11 @@ export function header() {
   <header class="hub-header">
     <div class="header-inner">
       <a class="hub-brand" href="/" aria-label="Home"><span class="brand-mark">bj.</span></a>
-      <nav class="hub-nav" aria-label="Main navigation"><a href="/#projects">Projects</a><a href="/?category=Vibe%20lab#projects" data-category-link="Vibe lab">Playground</a><a href="/#career">Career</a></nav>
+      <nav class="hub-nav" aria-label="Main navigation"><a href="/#projects">Projects</a><a href="/?category=Vibe%20lab#projects" data-category-link="Vibe lab">Playground</a><a href="/#timeline">Timeline</a><a href="/#news">News</a></nav>
       <a class="header-contact" href="mailto:${profile.email}">Contact ${external}</a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-navigation" aria-label="Open navigation"><span></span><span></span></button>
     </div>
-    <nav id="mobile-navigation" class="mobile-navigation" aria-label="Mobile navigation" hidden><a href="/#projects">Projects</a><a href="/?category=Vibe%20lab#projects" data-category-link="Vibe lab">Playground</a><a href="/#career">Career</a><a href="mailto:${profile.email}">Contact ↗</a></nav>
+    <nav id="mobile-navigation" class="mobile-navigation" aria-label="Mobile navigation" hidden><a href="/#projects">Projects</a><a href="/?category=Vibe%20lab#projects" data-category-link="Vibe lab">Playground</a><a href="/#timeline">Timeline</a><a href="/#news">News</a><a href="mailto:${profile.email}">Contact ↗</a></nav>
   </header>`;
 }
 
@@ -61,9 +61,13 @@ export function homeHtml() {
       <div id="project-empty" class="empty-state" hidden><h3>No projects found.</h3><button type="button" class="hub-button button-secondary" data-reset-filters>Reset filters ${arrow}</button></div>
       <noscript><style>.hub [data-project-card][hidden]{display:flex}.hub .project-toolbar,.hub .results-bar{display:none}</style></noscript>
     </section>
-    <section id="career" class="career-section hub-container" aria-labelledby="career-title">
-      <div class="section-heading"><h2 id="career-title">Career</h2><a class="text-link" href="mailto:${profile.email}?subject=Resume%20request">Request résumé ${external}</a></div>
+    <section id="timeline" class="career-section hub-container" aria-labelledby="timeline-title">
+      <div class="section-heading timeline-heading" id="career"><h2 id="timeline-title">Timeline</h2><a class="text-link" href="mailto:${profile.email}?subject=Resume%20request">Request résumé ${external}</a></div>
       <div class="career-timeline">${career.map((job, index) => `<article class="career-entry"><div class="career-emblem" aria-hidden="true">${['LM', 'B', 'BU'][index]}</div><div class="career-content"><div class="career-date">${e(job.dates)}${index === 0 ? '<span class="current-badge">Current</span>' : ''}</div><h3>${e(job.company)}</h3><p class="career-role">${e(job.role)}</p><ul>${job.bullets.map(bullet => `<li>${e(bullet)}</li>`).join('')}</ul><div class="tag-list">${job.tags.map(tag => `<span>${e(tag)}</span>`).join('')}</div></div></article>`).join('')}</div>
+    </section>
+    <section id="news" class="news-section hub-container" aria-labelledby="news-title">
+      <div class="section-heading"><h2 id="news-title">News</h2></div>
+      <div class="news-list">${news.map(item => `<article class="news-entry"><time datetime="${e(item.date)}">${e(item.dateLabel)}</time><h3><a href="${e(item.href)}">${e(item.title)} ${external}</a></h3><p>${e(item.summary)}</p></article>`).join('')}</div>
     </section>
     <section id="contact" class="contact-section hub-container"><div><div class="eyebrow">CONTACT</div><h2>Let’s build something.</h2></div><div class="contact-actions"><a class="hub-button button-primary" href="mailto:${profile.email}">Email me ${external}</a><button class="copy-email" type="button" data-copy-email="${profile.email}" aria-label="Copy email address"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M15 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h3"/></svg></button><span class="copy-status" role="status" aria-live="polite"></span></div></section>
   </main>${footer(true)}</div>`;

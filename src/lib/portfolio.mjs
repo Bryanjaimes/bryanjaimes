@@ -73,3 +73,13 @@ export const career = [
     'React Native, IoT, and FPGA projects.',
   ], tags: ['React Native', 'C++', 'Verilog', 'FPGA'] },
 ];
+
+export const news = [
+  {
+    date: '2026-12-01',
+    dateLabel: 'December 1, 2026',
+    title: 'Portfolio homepage refresh',
+    summary: 'The homepage has a new mission statement and a full-page view of Earthrise, photographed from Apollo 8.',
+    href: 'https://github.com/Bryanjaimes/bryanjaimes/commit/e0131d051a6b10108dd92d663880b0f0eb6d1732',
+  },
+];
