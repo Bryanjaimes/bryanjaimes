@@ -9,17 +9,6 @@ export const profile = {
 
 export const projects = [
   {
-    slug: 'opendeploy', title: 'OpenDeploy', category: 'Platforms', kind: 'Open source',
-    subtitle: 'One model. More possibilities.', visual: 'deploy', featured: true,
-    description: 'Cost-aware ML deployment across clouds.',
-    tags: ['Python', 'Docker', 'Kubernetes', 'AWS'],
-    source: 'https://github.com/Bryanjaimes/openDeploy',
-    overview: 'OpenDeploy explores how a unified API, CLI, and dashboard can make deploying AI models simpler. The project brings model deployment and cloud selection into one workflow.',
-    problem: 'Shipping a model involves much more than inference: packaging, infrastructure, cloud selection, and operating costs all affect the path to production.',
-    approach: ['Bring deployment operations into a unified interface.', 'Use containers and cloud infrastructure to make workloads portable.', 'Make cost and performance part of deployment decisions.'],
-    scope: 'An open-source platform project. The repository is the source of truth for setup and currently supported functionality.',
-  },
-  {
     slug: 'pupuseria', title: 'PupuserIA', category: 'Vibe lab', kind: 'Interactive prototype',
     subtitle: 'A different way to find a place.', visual: 'property', featured: true,
     description: 'An interactive property-search canvas for El Salvador.',
@@ -42,7 +31,7 @@ export const projects = [
     scope: 'Work completed at BLDUP in 2021. My existing portfolio reports approximately 90% classification accuracy; the linked team repository provides the project context.',
   },
   {
-    slug: 'a-eye', title: 'A-eye / SASHA', category: 'AI & ML', kind: 'Research project',
+    slug: 'a-eye', title: 'A-eye', category: 'AI & ML', kind: 'Research project',
     subtitle: 'Exploring a clearer view.', visual: 'vision',
     description: 'Retinal-image classification with deep learning.',
     tags: ['PyTorch', 'Computer vision', 'Medical imaging', 'ONNX'],
@@ -50,29 +39,6 @@ export const projects = [
     problem: 'Retinal images contain complex visual patterns. This project explores how computer vision can support their analysis.',
     approach: ['Explore convolutional neural networks for retinal-image classification.', 'Work with PyTorch and model-export tooling.', 'Connect model development with the practical challenges of healthcare AI.'],
     scope: 'A research portfolio project, not a clinically validated diagnostic product. A current public source link and evaluation report are not yet included.',
-  },
-  {
-    slug: 'live-fact-checker', title: 'Live Fact Checker', category: 'Vibe lab', kind: 'Open-source fork',
-    subtitle: 'Follow the claim. Find the context.', visual: 'signal',
-    description: 'AI fact-checking for videos and live streams.',
-    tags: ['JavaScript', 'Gemini', 'Search grounding'],
-    source: 'https://github.com/Bryanjaimes/live-fact-checker',
-    attribution: { name: 'alandaitch/live-fact-checker', url: 'https://github.com/alandaitch/live-fact-checker' },
-    overview: 'My fork of an open-source experiment that uses Gemini and Google Search grounding to investigate claims in videos and streams.',
-    problem: 'Claims move quickly in live media. Connecting them to supporting context is an interesting challenge for AI-assisted interfaces.',
-    approach: ['Explore the upstream real-time fact-checking workflow.', 'Examine how search grounding can connect claims to sources.', 'Use the fork as a space for experimentation.'],
-    scope: 'A fork of work by alandaitch. Original authorship belongs to the upstream project; this listing does not imply that I built the original system.',
-  },
-  {
-    slug: 'sasha', title: 'SASHA', category: 'AI & ML', kind: 'Open source',
-    subtitle: 'Such A Smart Healthcare Assistant.', visual: 'assistant',
-    description: 'An experimental healthcare assistant.',
-    tags: ['Healthcare', 'HTML'],
-    source: 'https://github.com/Bryanjaimes/sasha',
-    overview: 'SASHA stands for Such A Smart Healthcare Assistant. This entry links to the public assistant repository, separately from the A-eye retinal-image project described in my portfolio.',
-    problem: 'Healthcare software is one of the areas I explore through practical engineering projects.',
-    approach: ['Explore an assistant-oriented healthcare interface.', 'Keep the public implementation available for inspection.'],
-    scope: 'An exploratory repository. See its source for the current implementation and setup.',
   },
   ...[
     ['myrecipe', 'myRecipe', 'EC463-myRecipe', 'JavaScript', 'An earlier course project from my engineering archive.'],

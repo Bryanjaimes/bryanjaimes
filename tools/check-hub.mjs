@@ -29,9 +29,9 @@ if (process.argv.includes('--http')) {
     const response = await fetch(base + path);
     assert.equal(response.status, 200, `${path} must load`);
   }
-  const legacy = await fetch(base + '/opendeploy', { redirect: 'manual' });
-  assert.equal(legacy.status, 308);
-  assert.equal(legacy.headers.get('location'), '/projects/opendeploy');
+  for (const path of ['/opendeploy', '/projects/opendeploy', '/projects/live-fact-checker', '/projects/sasha']) {
+    assert.equal((await fetch(base + path)).status, 404, `${path} must be removed`);
+  }
   assert.equal((await fetch(base + '/projects/not-a-project')).status, 404);
-  console.log(`Passed ${pages.length} HTTP route checks, the legacy redirect, and the missing-project check.`);
+  console.log(`Passed ${pages.length} HTTP route checks, the removed routes, and the missing-project check.`);
 }

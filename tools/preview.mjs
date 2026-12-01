@@ -19,7 +19,6 @@ createServer(async (request, response) => {
     let body;
     let type = 'text/html';
     if (url.pathname === '/') body = document(homeHtml(), 'Engineer & Builder');
-    else if (url.pathname === '/opendeploy') { response.writeHead(308, { Location: '/projects/opendeploy' }); response.end(); return; }
     else if (url.pathname === '/travel') { response.writeHead(302, { Location: 'https://bryanjaimes.com/travel' }); response.end(); return; }
     else if (url.pathname.startsWith('/projects/')) {
       const project = projects.find(project => `/projects/${project.slug}` === url.pathname.replace(/\/$/, ''));

@@ -32,8 +32,8 @@ export function header() {
   </header>`;
 }
 
-export function footer() {
-  return `<footer class="hub-footer hub-container"><span class="footer-note">© ${new Date().getFullYear()}</span><div><a href="${profile.github}">GitHub ${external}</a><a href="${profile.linkedin}">LinkedIn ${external}</a><a href="/travel">Travel ${external}</a></div><a class="back-top" href="#main-content" aria-label="Back to top">↑</a></footer>`;
+export function footer(showPhotoCredit = false) {
+  return `<footer class="hub-footer hub-container"><span class="footer-note">© ${new Date().getFullYear()}${showPhotoCredit ? ' · <a href="https://svs.gsfc.nasa.gov/4593/">Earthrise / NASA</a>' : ''}</span><div><a href="${profile.github}">GitHub ${external}</a><a href="${profile.linkedin}">LinkedIn ${external}</a><a href="/travel">Travel ${external}</a></div><a class="back-top" href="#main-content" aria-label="Back to top">↑</a></footer>`;
 }
 
 function card(project, index) {
@@ -49,10 +49,9 @@ function card(project, index) {
 export function homeHtml() {
   const categories = ['Selected', 'All projects', 'AI & ML', 'Platforms', 'Vibe lab', 'Archive'];
   const count = category => projects.filter(p => category === 'All projects' || (category === 'Selected' ? p.category !== 'Archive' : p.category === category)).length;
-  return `<div class="hub">${header()}<main id="main-content">
+  return `<div class="hub hub-home">${header()}<main id="main-content">
     <section class="hub-container hero-section" aria-labelledby="intro-title">
       <div class="hero-copy"><h1 id="intro-title" class="hero-mission">Use accelerated computing to <span>solve hard problems, save lives, and build cool stuff,</span> for everyone, everywhere.</h1><div class="hero-actions"><a class="hub-button button-primary" href="#projects">Explore projects ${arrow}</a><a class="hub-button button-secondary" href="${profile.github}">${github} GitHub ${external}</a></div></div>
-      <figure class="hero-earthrise"><img src="https://svs.gsfc.nasa.gov/vis/a000000/a004100/a004129/photo_color1_2814.jpg" width="1920" height="1080" alt="Earth rising above the Moon’s horizon, photographed from Apollo 8"><figcaption><a href="https://svs.gsfc.nasa.gov/4593/">Earthrise · Apollo 8 / NASA</a></figcaption></figure>
     </section>
     <section id="projects" class="hub-container projects-section" aria-labelledby="projects-title">
       <div class="section-heading"><h2 id="projects-title">Projects<span class="heading-count">${projects.length}</span></h2><a class="text-link" href="${profile.github}">All repositories ${external}</a></div>
@@ -67,7 +66,7 @@ export function homeHtml() {
       <div class="career-timeline">${career.map((job, index) => `<article class="career-entry"><div class="career-emblem" aria-hidden="true">${['LM', 'B', 'BU'][index]}</div><div class="career-content"><div class="career-date">${e(job.dates)}${index === 0 ? '<span class="current-badge">Current</span>' : ''}</div><h3>${e(job.company)}</h3><p class="career-role">${e(job.role)}</p><ul>${job.bullets.map(bullet => `<li>${e(bullet)}</li>`).join('')}</ul><div class="tag-list">${job.tags.map(tag => `<span>${e(tag)}</span>`).join('')}</div></div></article>`).join('')}</div>
     </section>
     <section id="contact" class="contact-section hub-container"><div><div class="eyebrow">CONTACT</div><h2>Let’s build something.</h2></div><div class="contact-actions"><a class="hub-button button-primary" href="mailto:${profile.email}">Email me ${external}</a><button class="copy-email" type="button" data-copy-email="${profile.email}" aria-label="Copy email address"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M15 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h3"/></svg></button><span class="copy-status" role="status" aria-live="polite"></span></div></section>
-  </main>${footer()}</div>`;
+  </main>${footer(true)}</div>`;
 }
 
 export function projectHtml(project) {
