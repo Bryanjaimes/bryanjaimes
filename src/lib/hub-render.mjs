@@ -46,6 +46,8 @@ function card(project, index) {
   </article>`;
 }
 
+const newsDate = new Intl.DateTimeFormat('en-US', { dateStyle: 'long', timeZone: 'UTC' });
+
 export function homeHtml() {
   const categories = ['Selected', 'All projects', 'AI & ML', 'Platforms', 'Vibe lab', 'Archive'];
   const count = category => projects.filter(p => category === 'All projects' || (category === 'Selected' ? p.category !== 'Archive' : p.category === category)).length;
@@ -67,7 +69,7 @@ export function homeHtml() {
     </section>
     <section id="news" class="news-section hub-container" aria-labelledby="news-title">
       <div class="section-heading"><h2 id="news-title">News</h2></div>
-      <div class="news-list">${news.map(item => `<article class="news-entry"><time datetime="${e(item.date)}">${e(item.dateLabel)}</time><h3><a href="${e(item.href)}">${e(item.title)} ${external}</a></h3><p>${e(item.summary)}</p></article>`).join('')}</div>
+      <ol class="news-list">${news.map(item => `<li class="news-entry"><time datetime="${e(item.date)}">${e(newsDate.format(new Date(item.date)))}</time><h3>${e(item.title)}</h3><p>${e(item.summary)}</p><a class="text-link news-source" href="${e(item.href)}">${e(item.source)} ${external}</a></li>`).join('')}</ol>
     </section>
     <section id="contact" class="contact-section hub-container"><div><div class="eyebrow">CONTACT</div><h2>Let’s build something.</h2></div><div class="contact-actions"><a class="hub-button button-primary" href="mailto:${profile.email}">Email me ${external}</a><button class="copy-email" type="button" data-copy-email="${profile.email}" aria-label="Copy email address"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M15 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h3"/></svg></button><span class="copy-status" role="status" aria-live="polite"></span></div></section>
   </main>${footer(true)}</div>`;

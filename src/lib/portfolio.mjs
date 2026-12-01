@@ -76,10 +76,45 @@ export const career = [
 
 export const news = [
   {
-    date: '2026-12-01',
-    dateLabel: 'December 1, 2026',
-    title: 'Portfolio homepage refresh',
-    summary: 'The homepage has a new mission statement and a full-page view of Earthrise, photographed from Apollo 8.',
-    href: 'https://github.com/Bryanjaimes/bryanjaimes/commit/e0131d051a6b10108dd92d663880b0f0eb6d1732',
+    "date": "2026-12-01",
+    "title": "Amazon releases Ergo",
+    "summary": "Amazon released the weights of a model designed for software engineering and agent workflows, so teams can run and customize it on their own infrastructure.",
+    "source": "Amazon",
+    "href": "https://www.aboutamazon.com/amazon-ergo"
   },
+  {
+    "date": "2025-01-20",
+    "title": "DeepSeek releases R1",
+    "summary": "DeepSeek released its reasoning model and smaller distilled models, giving developers downloadable alternatives for testing and deploying reasoning systems.",
+    "source": "DeepSeek",
+    "href": "https://api-docs.deepseek.com/news/news250120"
+  },
+  {
+    "date": "2024-10-08",
+    "title": "Neural-network pioneers win the physics Nobel",
+    "summary": "John Hopfield and Geoffrey Hinton were awarded the prize for foundational work that enabled machine learning with artificial neural networks.",
+    "source": "Nobel Prize",
+    "href": "https://www.nobelprize.org/prizes/physics/2024/press-release/"
+  },
+  {
+    "date": "2024-08-01",
+    "title": "EU AI Act enters into force",
+    "summary": "The EU established rules that vary by the risks an AI system poses, with requirements phased in over time.",
+    "source": "EUR-Lex",
+    "href": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng"
+  },
+  {
+    "date": "2023-03-14",
+    "title": "OpenAI introduces GPT-4",
+    "summary": "GPT-4 could accept image and text inputs and produce text, expanding what a general-purpose assistant could work with.",
+    "source": "OpenAI",
+    "href": "https://openai.com/index/gpt-4/"
+  },
+  {
+    "date": "2022-11-30",
+    "title": "ChatGPT launches as a research preview",
+    "summary": "OpenAI made a conversational AI assistant publicly available and invited feedback on how it handled follow-up questions and corrections.",
+    "source": "OpenAI",
+    "href": "https://openai.com/index/chatgpt/"
+  }
 ];
