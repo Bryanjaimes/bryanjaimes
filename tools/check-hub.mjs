@@ -5,11 +5,15 @@ import { homeHtml, projectHtml } from '../src/lib/hub-render.mjs';
 const slugs = new Set();
 const home = homeHtml();
 assert.equal((home.match(/<h1\b/g) || []).length, 1, 'Home must have one primary heading');
+assert.match(home, /class="earthrise" aria-hidden="true"/);
+assert.match(home, /class="earth-scroll" href="#contact"/);
+assert.match(home, /id="contact"/);
 for (const project of projects) {
   assert.match(project.slug, /^[a-z0-9-]+$/);
   assert(!slugs.has(project.slug), `Duplicate slug: ${project.slug}`);
   slugs.add(project.slug);
   const html = projectHtml(project);
+  assert(!html.includes('class="earthrise"'), 'The scene belongs only on the home page');
   assert.equal((html.match(/<h1\b/g) || []).length, 1);
   assert(!html.includes('localhost'), 'Public project pages must not launch localhost');
   for (const value of [project.source, project.demo, project.attribution?.url].filter(Boolean)) {
@@ -24,7 +28,7 @@ console.log(`Passed content and rendering checks for ${projects.length} projects
 
 if (process.argv.includes('--http')) {
   const base = 'http://127.0.0.1:4173';
-  const pages = ['/', ...projects.map(project => `/projects/${project.slug}`), '/hub/hub.css', '/hub/hub.js', '/demos/pupuseria/index.html', '/demos/pupuseria/styles.css', '/demos/pupuseria/app.js'];
+  const pages = ['/', ...projects.map(project => `/projects/${project.slug}`), '/hub/hub.css', '/hub/earthrise.js', ...['day', 'night', 'moon', 'earthrise', 'earthrise-mobile', 'arrival'].map(name => `/hub/${name}.webp`), '/hub/hub.js', '/demos/pupuseria/index.html', '/demos/pupuseria/styles.css', '/demos/pupuseria/app.js'];
   for (const path of pages) {
     const response = await fetch(base + path);
     assert.equal(response.status, 200, `${path} must load`);

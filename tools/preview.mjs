@@ -9,8 +9,8 @@ import { projects } from '../src/lib/portfolio.mjs';
 
 const publicRoot = fileURLToPath(new URL('../public/', import.meta.url));
 const port = Number(process.env.PORT || 4173);
-const mime = { '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.png': 'image/png', '.html': 'text/html' };
-const document = (body, title, description = 'Projects, career work, and experiments.') => `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${escapeHtml(title)}</title><meta name="description" content="${escapeHtml(description)}"><link rel="icon" href="/icon.svg"><link rel="stylesheet" href="/hub/hub.css"><style>body{margin:0;background:#030a1b}html{scroll-behavior:smooth}button,input{margin:0}button{background:none}svg{display:block}h1,h2,h3{font-weight:inherit}a{color:inherit}*{box-sizing:border-box}</style><script src="/hub/hub.js" defer></script></head><body>${body}</body></html>`;
+const mime = { '.webp': 'image/webp', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.png': 'image/png', '.html': 'text/html' };
+const document = (body, title, description = 'Projects, career work, and experiments.') => `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${escapeHtml(title)}</title><meta name="description" content="${escapeHtml(description)}"><link rel="icon" href="/icon.svg"><link rel="stylesheet" href="/hub/hub.css"><style>body{margin:0;background:#030a1b}html{scroll-behavior:smooth}button,input{margin:0}button{background:none}svg{display:block}h1,h2,h3{font-weight:inherit}a{color:inherit}*{box-sizing:border-box}</style><script src="/hub/hub.js" defer></script>${body.includes('class="earthrise"') ? '<script src="/hub/earthrise.js" defer></script>' : ''}</head><body>${body}</body></html>`;
 
 createServer(async (request, response) => {
   try {

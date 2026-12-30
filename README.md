@@ -2,7 +2,7 @@
 
 A portfolio hub for projects, career work, and AI-assisted experiments. The site keeps the existing Next.js app and travel route, with a new server-rendered homepage and individual project pages.
 
-The visual theme uses floating glass panels, white and blue accents, and a lightweight SVG/CSS space background. Homepage copy is kept to project summaries, career results, and contact actions. Reduced-motion and backdrop-filter fallbacks are included.
+The visual theme uses floating glass panels, white and blue accents, and a scroll-driven Earthrise scene. Homepage copy is kept to project summaries, career results, and contact actions. Reduced-motion and backdrop-filter fallbacks are included.
 
 ## Run the hub preview (no installation)
 
@@ -41,13 +41,18 @@ Use `/projects/<slug>` to share a project and `/?category=Vibe%20lab#projects` t
 
 - `src/lib/hub-render.mjs`: shared semantic HTML rendering with escaped content.
 - `public/hub/hub.css`: responsive hub styles, scoped away from legacy pages.
-- `public/hub/stars.svg`: local starfield asset for the glass theme.
+- `public/hub/earthrise.js` renders the journey from lunar orbit to dawn over New York using WebGL. It draws on scroll or resize, and remeasures the page when the project grid changes height. Reduced motion, disabled scripts and unavailable WebGL use locally rendered stills.
+- `public/hub/stars.svg` provides stars behind the static layout.
 - `public/hub/hub.js`: progressive enhancement for search, filtering, mobile navigation, and copy-email feedback.
 - `src/app/page.tsx` and `src/app/projects/[slug]/page.tsx`: Next.js server routes.
 - `src/app/opengraph-image.tsx`, `sitemap.ts`, and `robots.ts`: search and sharing support.
 - `public/demos/pupuseria`: the existing workspace prototype, copied into this project with a return link and a fix for empty initial filter labels.
 
-The homepage does not load a globe, external fonts, animation libraries, or a live GitHub API. It renders useful content before the small enhancement script runs. The project catalog is curated and does not automatically synchronize with GitHub. The old `/opendeploy` route permanently redirects to `/projects/opendeploy`.
+The homepage loads no external fonts, animation libraries or live GitHub API. It renders useful content before the small enhancement script runs. The project catalog is curated and does not automatically synchronize with GitHub. The old `/opendeploy` route permanently redirects to `/projects/opendeploy`.
+
+## Earthrise imagery
+
+The three local WebP textures come from [NASA Blue Marble](https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/content-feature/bluemarble/images/land_ocean_ice_cloud_2048.jpg?crop=faces%2Cfocalpoint&fit=clip&h=1024&w=2048), the [NASA/NOAA city lights composite](https://assets.science.nasa.gov/content/dam/science/psd/solar/2023/09/3/324350main_11_full-1.jpg) and [NASA lunar photography](https://assets.science.nasa.gov/dynamicimage/assets/science/psd/lunar-science/2023/08/s2-1280.jpg?crop=faces%2Cfocalpoint&fit=clip&format=jpeg&w=4096). The night texture has margins specific to this composite. The orbit and sunrise are artistic illustrations.
 
 ## Content provenance and follow-up
 
@@ -67,7 +72,7 @@ node tools/check-hub.mjs
 node tools/check-hub.mjs --http
 ```
 
-Checks cover unique project paths, primary headings, content escaping, public link schemes, missing resume/localhost links, all 12 project routes, static demo assets, the legacy redirect, and unknown-project 404s.
+Checks cover unique project paths, primary headings, content escaping, public link schemes, missing resume/localhost links, project routes, Earthrise assets, static demo assets, removed routes, and unknown-project 404s.
 
 Browser checks completed: desktop, tablet (768 px), mobile (390 px and 320 px), search and category filtering, no-results reset, mobile menu, project navigation, and the playable demo preset.
 

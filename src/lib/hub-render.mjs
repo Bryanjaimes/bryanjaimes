@@ -33,7 +33,7 @@ export function header() {
 }
 
 export function footer(showPhotoCredit = false) {
-  return `<footer class="hub-footer hub-container"><span class="footer-note">© ${new Date().getFullYear()}${showPhotoCredit ? ' · <a href="https://svs.gsfc.nasa.gov/4593/">Earthrise / NASA</a>' : ''}</span><div><a href="${profile.github}">GitHub ${external}</a><a href="${profile.linkedin}">LinkedIn ${external}</a><a href="/travel">Travel ${external}</a></div><a class="back-top" href="#main-content" aria-label="Back to top">↑</a></footer>`;
+  return `<footer class="hub-footer hub-container"><span class="footer-note">© ${new Date().getFullYear()}${showPhotoCredit ? ' · <a href="https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/">Imagery / NASA</a>' : ''}</span><div><a href="${profile.github}">GitHub ${external}</a><a href="${profile.linkedin}">LinkedIn ${external}</a><a href="/travel">Travel ${external}</a></div><a class="back-top" href="#top" aria-label="Back to top">↑</a></footer>`;
 }
 
 function card(project, index) {
@@ -51,9 +51,10 @@ const newsDate = new Intl.DateTimeFormat('en-US', { dateStyle: 'long', timeZone:
 export function homeHtml() {
   const categories = ['Selected', 'All projects', 'AI & ML', 'Platforms', 'Vibe lab', 'Archive'];
   const count = category => projects.filter(p => category === 'All projects' || (category === 'Selected' ? p.category !== 'Archive' : p.category === category)).length;
-  return `<div class="hub hub-home">${header()}<main id="main-content">
+  return `<div class="hub hub-home" id="top"><div class="earthrise" aria-hidden="true"><div class="earth-poster"></div><canvas></canvas><div class="earth-place"><span>New York City</span></div></div>${header()}<main id="main-content">
     <section class="hub-container hero-section" aria-labelledby="intro-title">
       <div class="hero-copy"><h1 id="intro-title" class="hero-mission">Use accelerated computing to <span>solve hard problems, save lives, and build cool stuff,</span> for everyone, everywhere.</h1><div class="hero-actions"><a class="hub-button button-primary" href="#projects">Explore projects ${arrow}</a><a class="hub-button button-secondary" href="${profile.github}">${github} GitHub ${external}</a></div></div>
+      <a class="earth-scroll" href="#contact">Scroll to Earth</a>
     </section>
     <section id="projects" class="hub-container projects-section" aria-labelledby="projects-title">
       <div class="section-heading"><h2 id="projects-title">Projects<span class="heading-count">${projects.length}</span></h2><a class="text-link" href="${profile.github}">All repositories ${external}</a></div>
@@ -71,13 +72,15 @@ export function homeHtml() {
       <div class="section-heading"><h2 id="news-title">News</h2></div>
       <ol class="news-list">${news.map(item => `<li class="news-entry"><time datetime="${e(item.date)}">${e(newsDate.format(new Date(item.date)))}</time><h3>${e(item.title)}</h3><p>${e(item.summary)}</p><a class="text-link news-source" href="${e(item.href)}">${e(item.source)} ${external}</a></li>`).join('')}</ol>
     </section>
+    <div class="earth-arrival">
     <section id="contact" class="contact-section hub-container"><div><div class="eyebrow">CONTACT</div><h2>Let’s build something.</h2></div><div class="contact-actions"><a class="hub-button button-primary" href="mailto:${profile.email}">Email me ${external}</a><button class="copy-email" type="button" data-copy-email="${profile.email}" aria-label="Copy email address"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M15 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h3"/></svg></button><span class="copy-status" role="status" aria-live="polite"></span></div></section>
+    </div>
   </main>${footer(true)}</div>`;
 }
 
 export function projectHtml(project) {
   const related = projects.filter(p => p.slug !== project.slug && p.category !== 'Archive').slice(0, 3);
-  return `<div class="hub">${header()}<main id="main-content" class="project-detail hub-container">
+  return `<div class="hub" id="top">${header()}<main id="main-content" class="project-detail hub-container">
     <a class="back-link text-link" href="/#projects">← Projects</a>
     <div class="detail-heading"><div><div class="eyebrow">${e(project.category)} / ${e(project.kind)}</div><h1>${e(project.title)}</h1><p>${e(project.description)}</p></div><div class="detail-actions">${project.demo ? `<a class="hub-button button-primary" href="${e(project.demo)}">Open demo ${external}</a>` : ''}${project.source ? `<a class="hub-button button-secondary" href="${e(project.source)}">${github} Source ${external}</a>` : `<a class="hub-button button-secondary" href="mailto:${profile.email}?subject=${encodeURIComponent(project.title)}">Ask about this project ${external}</a>`}</div></div>
     <div class="detail-art">${art(project.visual, true)}<div class="detail-caption">${e(project.tags.join(' / '))}</div></div>

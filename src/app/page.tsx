@@ -6,5 +6,6 @@ export default function Home() {
   return <>
     <div dangerouslySetInnerHTML={{ __html: homeHtml() }} />
     <Script src="/hub/hub.js" strategy="afterInteractive" />
+    <Script src="/hub/earthrise.js" strategy="afterInteractive" />
   </>;
 }

@@ -1,4 +1,4 @@
-/* Liquid-glass project hub. Native system typography; no graphics runtime. */
+/* Liquid-glass project hub. Native system typography. */
 .hub {
   --bg: #000;
   --text: #f7fbff;
@@ -32,8 +32,6 @@
 .hub-skip { position: fixed; top: -90px; left: 24px; padding: 12px 20px; border-radius: 30px; background: white; color: #10375e !important; z-index: 100; }
 .hub-skip:focus { top: 20px; }
 
-/* A static starfield and a lit planetary limb give glass something to refract. */
-
 /* Shared glass: bright rim, translucent fill, deep shadow, background blur. */
 .hub-header, .project-card, .career-entry, .contact-section, .detail-art, .scope-note {
   background: var(--glass);
@@ -60,7 +58,6 @@
 .mobile-navigation a { display: block; padding: 12px 16px; border-radius: 14px; color: #e0efff; }
 .mobile-navigation a:hover { background: #ffffff15; }
 
-.hub-home::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(90deg, rgba(0,0,0,.82), rgba(0,0,0,.45) 55%, rgba(0,0,0,.15)), url("https://svs.gsfc.nasa.gov/vis/a000000/a004100/a004129/photo_color1_2814.jpg") center center / cover no-repeat; }
 .hero-section { display: flex; align-items: center; min-height: min(700px, calc(100svh - 88px)); padding-top: 78px; padding-bottom: 84px; }
 .hero-copy { min-width: 0; max-width: 650px; }
 .status-dot { display: inline-block; width: 6px; height: 6px; flex-shrink: 0; border-radius: 50%; background: #9ed4ff; box-shadow: 0 0 12px #a5d9ff90; }
@@ -313,7 +310,6 @@
   .hub { background: white; color: black; }
   .hub-header, .project-toolbar, .project-art, .card-kind, .contact-section, .hub-footer { display: none !important; }
   .hub-container { width: 100%; }
-  .hub-home::before { display: none; }
   .hero-section, .project-grid, .career-timeline, .career-entry, .detail-content { display: block; }
   .hero-section, .career-section { padding: 20px 0; }
   .project-card, .career-entry, .scope-note { break-inside: avoid; margin-bottom: 15px; background: white; color: black; box-shadow: none; }
@@ -335,3 +331,62 @@
 .news-source svg { width: 14px; height: 14px; }
 .news-entry a:hover { text-decoration: underline; }
 @media print { .news-section { margin-bottom: 20px; } .news-entry { background: white; } .news-entry time, .news-entry p { color: black; } }
+
+/* Earthrise. The two stills also serve visitors without JS, motion or WebGL. */
+.hub-home { --flight-height: 100vh; --flight-height: 100svh; background: #030914 url('/hub/stars.svg') center top / 1300px auto repeat; }
+.earthrise { position: absolute; inset: 0 0 auto; z-index: -1; height: var(--flight-height); overflow: hidden; pointer-events: none; background: url('/hub/earthrise.webp') center / cover no-repeat; }
+.earthrise.in-flight { position: fixed; height: 100%; background: #02050b; }
+.earthrise canvas { display: block; width: 100%; height: 100%; visibility: hidden; }
+.in-flight canvas { visibility: visible; }
+.earth-poster { position: absolute; left: calc(50% + min(25.3vw, 440px)); top: 44%; width: min(28vw, 39vh, 490px); width: min(28vw, 39svh, 490px); aspect-ratio: 1; transform: translate(-50%,-50%); }
+.earth-place { position: absolute; top: 49%; left: 50%; opacity: 0; transition: opacity .35s; }
+.landed .earth-place { opacity: 1; }
+.earth-place::before { content: ""; position: absolute; left: -4px; top: -4px; width: 8px; height: 8px; border-radius: 50%; background: white; box-shadow: 0 0 1px 2px #0c2139, 0 0 0 6px #a4dcff77, 0 0 17px 6px #509fff; }
+.earth-place::after { content: ""; position: absolute; top: 5px; left: 5px; height: 1px; width: 49px; transform-origin: left; transform: rotate(45deg); background: #ecf7ffbb; }
+.earth-place span { position: absolute; top: 39px; left: 39px; border-top: 1px solid #ecf7ffbb; padding-top: 6px; font: 500 11px/1.4 'SFMono-Regular', Consolas, monospace; text-transform: uppercase; letter-spacing: 2px; color: #f6fcff; white-space: nowrap; text-shadow: 0 1px 8px #000; }
+.hub-home .hero-section { position: relative; min-height: calc(var(--flight-height) - 88px); padding: 4vh 0 14vh; }
+.hub-home .hero-copy { max-width: min(54%,650px); }
+.hub-home .hero-copy .hero-mission { font-size: clamp(34px,min(4.55vw,7.1svh),64px); line-height: 1.085; text-wrap: balance; }
+.hub-home .hero-actions { margin-top: 28px; }
+.earth-scroll { display: flex; align-items: center; gap: 13px; position: absolute; bottom: 4svh; left: 0; min-height: 44px; padding: 8px 0; color: #daeaff !important; font: 10px/1.2 'SFMono-Regular', Consolas, monospace; text-transform: uppercase; letter-spacing: .18em; text-shadow: 0 1px 8px black; }
+.earth-scroll::before { content: ""; width: 9px; height: 9px; border-bottom: 1px solid; border-right: 1px solid; transform: translateY(-2px) rotate(45deg); transition: transform .3s; }
+.earth-scroll:hover::before { transform: translateY(2px) rotate(45deg); }
+.hub-home .projects-section { padding-top: 48px; }
+.hub-home .project-card, .hub-home .career-entry, .hub-home .contact-section { background: var(--glass), #050d1edb; }
+.hub-home .project-toolbar, .hub-home .section-heading, .hub-home .results-bar { text-shadow: 0 1px 5px #000, 0 0 16px #000; }
+.hub-home .project-filters, .hub-home .project-search { background: #0b1525d9; }
+.hub-home .hub-header { background: linear-gradient(145deg,#a7ccff1a,#84a8dc08),#050d19bf; }
+.hub-home .news-entry { background: linear-gradient(125deg,#122136ed,#091322ec); }
+.hub-home .news-section { margin-bottom: 0; }
+.earth-arrival { position: relative; padding-top: max(340px,calc(var(--flight-height) - 261px)); }
+.earth-arrival::before { content: ""; z-index: -1; position: absolute; inset: 0 0 auto; height: var(--flight-height); background: linear-gradient(#030914,transparent 22%,transparent 61%,#030914 100%),url('/hub/arrival.webp') center/cover; }
+.earthrise.in-flight ~ main .earth-arrival::before { display: none; }
+.hub-home .hub-footer { text-shadow: 0 1px 7px #000; }
+.hub-home .back-top { background-color: #061127a8; }
+@media (min-width: 900px) {
+  .hub-home .career-timeline, .hub-home .news-list { width: 66%; }
+  .hub-home .career-section .section-heading { max-width: 66%; }
+}
+@media (max-width: 760px), (max-aspect-ratio: 1/1) {
+  .earthrise { background-size: 100% auto; background-position: center 20%; background-image: url('/hub/earthrise-mobile.webp'); }
+  .earth-poster { left: 50%; top: calc(47px + 17svh); width: min(45vw,21svh); }
+  .hub-home .hero-section { display: block; min-height: calc(var(--flight-height) - 74px); padding: calc(29svh - 10px) 0 max(88px,13svh); }
+  .hub-home .hero-copy { max-width: min(590px,100%); margin: 0 auto; }
+  .hub-home .hero-copy .hero-mission { margin-top: 3px; font-size: clamp(28px,min(9.2vw,4.45svh),52px); letter-spacing: -.048em; line-height: 1.1; }
+  .hub-home .hero-actions { margin-top: 22px; }
+  .hub-home .earth-scroll { left: 5px; bottom: 2.5svh; }
+  .earth-arrival { padding-top: max(350px,calc(var(--flight-height) - 292px)); }
+  .earth-place span { letter-spacing: 1px; }
+}
+@media (max-height: 670px) {
+  .earth-place { display: none; }
+  .hub-home .hero-section { padding-bottom: 82px; }
+  .earth-scroll { bottom: 9px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .earth-scroll { display: none; }
+}
+@media print {
+  .earthrise, .earth-scroll, .earth-arrival::before { display: none; }
+  .hub-home .hero-section, .earth-arrival { padding: 0; min-height: auto; }
+}
