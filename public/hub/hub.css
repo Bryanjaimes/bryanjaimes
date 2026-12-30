@@ -333,7 +333,7 @@
 @media print { .news-section { margin-bottom: 20px; } .news-entry { background: white; } .news-entry time, .news-entry p { color: black; } }
 
 /* Earthrise. The two stills also serve visitors without JS, motion or WebGL. */
-.hub-home { --flight-height: 100vh; --flight-height: 100svh; background: #030914 url('/hub/stars.svg') center top / 1300px auto repeat; }
+.hub-home { display: flow-root; --flight-height: 100vh; --flight-height: 100svh; background: #030914 url('/hub/stars.svg') center top / 1300px auto repeat; }
 .earthrise { position: absolute; inset: 0 0 auto; z-index: -1; height: var(--flight-height); overflow: hidden; pointer-events: none; background: url('/hub/earthrise.webp') center / cover no-repeat; }
 .earthrise.in-flight { position: fixed; height: 100%; background: #02050b; }
 .earthrise canvas { display: block; width: 100%; height: 100%; visibility: hidden; }
@@ -358,7 +358,10 @@
 .hub-home .hub-header { background: linear-gradient(145deg,#a7ccff1a,#84a8dc08),#050d19bf; }
 .hub-home .news-entry { background: linear-gradient(125deg,#122136ed,#091322ec); }
 .hub-home .news-section { margin-bottom: 0; }
-.earth-arrival { position: relative; padding-top: max(340px,calc(var(--flight-height) - 261px)); }
+.earth-arrival { position: relative; padding-top: max(340px,calc(var(--flight-height) - 204px)); }
+@supports (height: 100lvh) {
+  .earth-arrival { padding-top: max(340px,calc(100lvh - 204px)); }
+}
 .earth-arrival::before { content: ""; z-index: -1; position: absolute; inset: 0 0 auto; height: var(--flight-height); background: linear-gradient(#030914,transparent 22%,transparent 61%,#030914 100%),url('/hub/arrival.webp') center/cover; }
 .earthrise.in-flight ~ main .earth-arrival::before { display: none; }
 .hub-home .hub-footer { text-shadow: 0 1px 7px #000; }
@@ -368,15 +371,20 @@
   .hub-home .career-section .section-heading { max-width: 66%; }
 }
 @media (max-width: 760px), (max-aspect-ratio: 1/1) {
-  .earthrise { background-size: 100% auto; background-position: center 20%; background-image: url('/hub/earthrise-mobile.webp'); }
+  .earthrise { background-size: auto 100%; background-position: center top; background-image: url('/hub/earthrise-mobile.webp'); }
   .earth-poster { left: 50%; top: calc(47px + 17svh); width: min(45vw,21svh); }
   .hub-home .hero-section { display: block; min-height: calc(var(--flight-height) - 74px); padding: calc(29svh - 10px) 0 max(88px,13svh); }
   .hub-home .hero-copy { max-width: min(590px,100%); margin: 0 auto; }
   .hub-home .hero-copy .hero-mission { margin-top: 3px; font-size: clamp(28px,min(9.2vw,4.45svh),52px); letter-spacing: -.048em; line-height: 1.1; }
   .hub-home .hero-actions { margin-top: 22px; }
   .hub-home .earth-scroll { left: 5px; bottom: 2.5svh; }
-  .earth-arrival { padding-top: max(350px,calc(var(--flight-height) - 292px)); }
+  .earth-arrival { padding-top: max(350px,calc(100lvh - 235px)); }
   .earth-place span { letter-spacing: 1px; }
+}
+@media (max-width: 650px) {
+  .hub-home .hub-footer { display: grid; grid-template-columns: 1fr 44px; gap: 8px; padding-block: 20px; }
+  .hub-home .back-top { display: block; grid-column: 2; grid-row: 1 / 3; width: 44px; height: 44px; line-height: 42px; }
+  .hub-home .hub-footer > div { gap: 12px; }
 }
 @media (max-height: 670px) {
   .earth-place { display: none; }
