@@ -1,3 +1,4 @@
+import { renderLab } from './architecture.mjs';
 import { projects, career, profile, news } from './portfolio.mjs';
 
 export const escapeHtml = (value) => String(value).replace(/[&<>"']/g, character => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[character]);
@@ -8,6 +9,7 @@ const github = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok
 
 function art(type, large = false) {
   const body = {
+    architecture: `<g stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="139" y="79" width="88" height="86" rx="14"/><rect x="155" y="95" width="56" height="54" rx="7" fill="#548dde24"/><path d="M163 79V65m20 14V65m20 14V65m-40 100v14m20-14v14m20-14v14M139 106H96V58H65m74 80H96v48H65m162-80h43V58h31m-74 80h43v48h31"/><g fill="currentColor"><circle cx="61" cy="58" r="5"/><circle cx="61" cy="186" r="5"/><circle cx="305" cy="58" r="5"/><circle cx="305" cy="186" r="5"/><circle cx="183" cy="122" r="8"/></g><path d="M139 122H56m171 0h83" stroke-dasharray="5 5"/><rect x="42" y="115" width="14" height="14" rx="3"/><rect x="310" y="115" width="14" height="14" rx="3"/></g>`,
     deploy: `<g stroke="currentColor" fill="none" stroke-width="1.2"><rect x="43" y="87" width="84" height="68" rx="9"/><path d="m72 107-9 14 9 14m26-28 9 14-9 14m-17-1 7-26"/><path class="diagram-flow" d="M127 121h47q12 0 12-12V68q0-12 12-12h45M186 121h57M186 121v53q0 12 12 12h45"/><rect x="243" y="35" width="73" height="42" rx="7"/><rect x="243" y="100" width="73" height="42" rx="7"/><rect x="243" y="165" width="73" height="42" rx="7"/><path d="M259 55h12m7 0h20m-39 65h12m7 0h20m-39 65h12m7 0h20"/><circle cx="186" cy="121" r="6" fill="currentColor"/></g><text x="85" y="179" text-anchor="middle">YOUR MODEL</text><text x="279" y="228" text-anchor="middle">ANY CLOUD</text>`,
     property: `<g fill="none" stroke="currentColor" stroke-width="1.2"><path d="M18 190q61-103 118-45t111-12 98 2M18 209q75-74 133-39t105-6 90 0" opacity=".4"/><rect x="73" y="39" width="222" height="139" rx="9" fill="var(--art-bg)"/><path d="M73 62h222M187 63v115"/><circle cx="86" cy="51" r="2"/><circle cx="94" cy="51" r="2"/><circle cx="102" cy="51" r="2"/><path d="m101 116 29-24 29 24v37h-58v-37m21 37v-21h15v21"/><rect x="204" y="81" width="72" height="34" rx="4"/><path d="M204 129h59m-59 10h42m-42 11h63"/><circle cx="277" cy="174" r="23" fill="var(--art-bg)"/><path d="m267 174 7 7 12-15"/></g>`,
     permit: `<g fill="none" stroke="currentColor" stroke-width="1.2"><rect x="58" y="49" width="102" height="139" rx="7" transform="rotate(-9 109 118)" opacity=".3"/><rect x="72" y="46" width="102" height="139" rx="7" fill="var(--art-bg)"/><path d="M91 70h40m-40 17h64M91 97h64M91 107h46M91 123h64m-64 10h64m-64 10h35"/><path d="M174 114h30m-6-6 7 6-7 6"/><rect x="222" y="60" width="94" height="32" rx="5"/><rect x="222" y="106" width="94" height="32" rx="5"/><rect x="222" y="152" width="94" height="32" rx="5"/><path d="m232 77 4 4 8-9m-12 52 4 4 8-9m-12 51 4 4 8-9M253 77h46m-46 45h46m-46 46h46"/></g>`,
@@ -16,7 +18,7 @@ function art(type, large = false) {
     assistant: `<g fill="none" stroke="currentColor" stroke-width="1.2"><rect x="73" y="58" width="210" height="124" rx="15"/><path d="m98 182-8 24 42-24M159 92h40m-20-20v40M116 141h125m-125 13h87"/><circle cx="275" cy="65" r="26" fill="var(--art-bg)"/><path d="M264 65h22m-11-11v22"/></g>`,
     archive: `<g fill="none" stroke="currentColor" stroke-width="1.2"><path d="M70 85V66a8 8 0 0 1 8-8h75l17 21h111a8 8 0 0 1 8 8v98H70Z"/><path d="M70 95h219M145 124l-15 15 15 15m69-30 15 15-15 15m-46 9 20-47"/></g>`,
   }[type] || '';
-  return `<div class="project-art art-${e(type)}${large ? ' art-large' : ''}" aria-hidden="true"><span class="art-cross cross-a">+</span><span class="art-cross cross-b">+</span><svg viewBox="0 0 366 244">${body}</svg><span class="art-caption">${({deploy:'MODEL → INFRASTRUCTURE',property:'INTENT → INTERFACE',permit:'LANGUAGE → STRUCTURE',vision:'PIXELS → PATTERNS',signal:'CLAIMS → CONTEXT',assistant:'IDEAS → INTERACTION',archive:'LEARN → BUILD → REPEAT'})[type]}</span></div>`;
+  return `<div class="project-art art-${e(type)}${large ? ' art-large' : ''}" aria-hidden="true"><span class="art-cross cross-a">+</span><span class="art-cross cross-b">+</span><svg viewBox="0 0 366 244">${body}</svg><span class="art-caption">${({architecture:'COMPUTE → DECISIONS',deploy:'MODEL → INFRASTRUCTURE',property:'INTENT → INTERFACE',permit:'LANGUAGE → STRUCTURE',vision:'PIXELS → PATTERNS',signal:'CLAIMS → CONTEXT',assistant:'IDEAS → INTERACTION',archive:'LEARN → BUILD → REPEAT'})[type]}</span></div>`;
 }
 
 export function header() {
@@ -37,7 +39,7 @@ export function footer(showPhotoCredit = false) {
 }
 
 function card(project, index) {
-  return `<article class="project-card" data-project-card data-category="${e(project.category)}" data-search="${e([project.title, project.description, project.category, ...project.tags].join(' ').toLowerCase())}"${project.category === 'Archive' ? ' hidden' : ''}>
+  return `<article class="project-card${project.slug === 'architecture' ? ' architecture-card' : ''}" data-project-card data-category="${e(project.category)}" data-search="${e([project.title, project.description, project.category, ...project.tags].join(' ').toLowerCase())}"${project.category === 'Archive' ? ' hidden' : ''}>
     <a class="card-main" href="/projects/${e(project.slug)}" aria-label="Explore ${e(project.title)}">
       <div class="card-visual">${art(project.visual)}<span class="card-kind">${e(project.kind)}</span></div>
       <div class="card-body"><div class="card-title"><h3>${e(project.title)}</h3><span class="card-arrow">${external}</span></div><p>${e(project.description)}</p></div>
@@ -79,6 +81,9 @@ export function homeHtml() {
 }
 
 export function projectHtml(project) {
+  if (project.slug === 'architecture') {
+    return `<div class="hub architecture-hub" id="top">${header()}${renderLab(e)}${footer()}</div>`;
+  }
   const related = projects.filter(p => p.slug !== project.slug && p.category !== 'Archive').slice(0, 3);
   return `<div class="hub" id="top">${header()}<main id="main-content" class="project-detail hub-container">
     <a class="back-link text-link" href="/#projects">← Projects</a>

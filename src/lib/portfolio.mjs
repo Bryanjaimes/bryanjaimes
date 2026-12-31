@@ -9,6 +9,16 @@ export const profile = {
 
 export const projects = [
   {
+    slug: 'architecture', title: 'Architecture Lab', category: 'Platforms', kind: 'Interactive diagrams',
+    subtitle: 'Ten systems under pressure.', visual: 'architecture', featured: true,
+    description: 'Explore ten accelerated computing designs. Trace a request, trigger a failure and see what changes at 100× load.',
+    tags: ['System design', 'GPU computing', 'Simulation', 'Healthcare', 'Aerospace', 'Finance', 'Mathematics'],
+    overview: 'Interactive system designs across healthcare, aerospace, finance and mathematics.',
+    problem: 'How do latency, reliability and cost shape where computation belongs?',
+    approach: ['Trace a working path.', 'Interrupt a component.', 'Compare capacity and cost.'],
+    scope: 'Reference architectures with illustrative inputs and a synthetic queue simulation.',
+  },
+  {
     slug: 'pupuseria', title: 'PupuserIA', category: 'Vibe lab', kind: 'Interactive prototype',
     subtitle: 'A different way to find a place.', visual: 'property', featured: true,
     description: 'An interactive property-search canvas for El Salvador.',

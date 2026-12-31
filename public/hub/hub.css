@@ -398,3 +398,14 @@
   .earthrise, .earth-scroll, .earth-arrival::before { display: none; }
   .hub-home .hero-section, .earth-arrival { padding: 0; min-height: auto; }
 }
+
+/* Keep the three existing project cards on the same row below the lab. */
+.project-grid:not(.related-projects) > .architecture-card { grid-column: 1 / -1; }
+@media (min-width: 721px) {
+  .project-grid:not(.related-projects) > .architecture-card .card-main { display: flex; flex-direction: row; align-items: center; }
+  .project-grid:not(.related-projects) > .architecture-card .card-visual { flex: 0 0 31%; }
+  .project-grid:not(.related-projects) > .architecture-card .card-body { padding: 24px 30px 24px 10px; }
+  .project-grid:not(.related-projects) > .architecture-card p { max-width: 520px; font-size: 15px; }
+  .project-grid:not(.related-projects) > .architecture-card .card-bottom { display: none; }
+  .project-grid:not(.related-projects) > .architecture-card .card-kind { position: static; display: none; }
+}

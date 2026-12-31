@@ -21,6 +21,9 @@
     if (event.key === 'Escape' && !menu.hidden) { closeMenu(); toggle.focus(); }
   });
 
+  // The complete diagrams remain readable if enhancement is unavailable.
+  if (root.querySelector('[data-architecture]')) import('./architecture.js');
+
   const search = root.querySelector('#project-search');
   if (search) {
     const buttons = [...root.querySelectorAll('[data-filter]')];
